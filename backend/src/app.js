@@ -17,6 +17,23 @@ app.use(cors({
 app.use("/api/auth",authRoutes)
 app.use("/api/chat",chatRouter)
 
+import path from 'path'
+import { fileURLToPath } from "url";
+
+
+
+// ✅ __dirname create for ES Modules
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// ✅ Static folder serve
+app.use(express.static(path.join(__dirname, "..", "public")));
+
+// ✅ React routing fix
+app.get("/{*path}", (req, res) => {
+  res.sendFile(path.join(__dirname, "..", "public", "index.html"));
+});
+
 
 app.use(handleError)
 
